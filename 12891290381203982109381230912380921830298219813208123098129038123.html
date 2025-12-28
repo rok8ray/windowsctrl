@@ -1,0 +1,12 @@
+const WebSocket = require("ws");
+const robot = require("robotjs");
+
+const wss = new WebSocket.Server({ port: 8765 });
+
+wss.on("connection", ws => {
+  ws.on("message", msg => {
+    const d = JSON.parse(msg);
+    if (d.type === "click") robot.mouseClick();
+    if (d.type === "key") robot.keyTap(d.key);
+  });
+});
